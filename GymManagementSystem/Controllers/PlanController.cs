@@ -1,4 +1,5 @@
 ﻿using GymManagementSystem.Contexts;
+using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories.Memberships;
 using GymManagementSystem.Repositories.Plans;
 using Microsoft.AspNetCore.Mvc;
@@ -59,6 +60,43 @@ namespace GymManagementSystem.Controllers
             }
 
             return View(plan);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit([FromRoute]int id, Plan updatedPlan, CancellationToken ct)
+        {       
+            //validate Data [Model State]
+            if (!ModelState.IsValid)
+                return View(updatedPlan);
+
+            Plan? plan =await _planRepository.GetPlanByIdAsync(id, ct);
+            if(plan == null || !plan.IsActive)
+            {
+                TempData["ErrorMessage"] = "This Plan cannot be edited";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var hasActiveMembership = await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now,ct);
+            if (hasActiveMembership)
+            {
+                TempData["ErrorMessage"] = "This Plan cannot be edited";
+                return RedirectToAction(nameof(Index));
+            }
+            plan.Price = updatedPlan.Price;
+            plan.Description = updatedPlan.Description;
+            plan.DurationDays = updatedPlan.DurationDays;
+            plan.UpdatedAt = DateTime.UtcNow;
+            var result = await _planRepository.UpdateAsync(plan, ct);
+            if (result == 0)
+            {
+                ModelState.AddModelError(String.Empty, "Plan failed to update");
+                return View(updatedPlan);
+            }
+            else
+            {
+                TempData["SuccessMessage"] = "Plan Updated Successfully!";
+                return RedirectToAction(nameof(Index));
+            }
         }
 
         #endregion
