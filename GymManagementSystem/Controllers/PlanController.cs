@@ -2,6 +2,7 @@
 using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories.Memberships;
 using GymManagementSystem.Repositories.Plans;
+using GymManagementSystem.ViewModels.PlanViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,7 +25,16 @@ namespace GymManagementSystem.Controllers
         public async Task<IActionResult> Index()
         {
             var plans = await _planRepository.GetAllPlansAsync();
-            return View(plans);
+            var plansViewModel = plans.Select(p => new PlanViewModel()
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Price = p.Price,
+                Description = p.Description,
+                DurationDays = p.DurationDays,
+                IsActive = p.IsActive
+            });
+            return View(plansViewModel);
         }
 
         #region Edit
@@ -58,12 +68,18 @@ namespace GymManagementSystem.Controllers
                 TempData["ErrorMessage"] = "Plan Cannot be edited!";
                 return RedirectToAction(nameof(Index));
             }
-
-            return View(plan);
+            var planViewModel = new UpdatePlanViewModel()
+            {
+                Name = plan.Name,
+                Description = plan.Description,
+                DurationDays = plan.DurationDays,
+                Price = plan.Price
+            };
+            return View(planViewModel);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Edit([FromRoute]int id, Plan updatedPlan, CancellationToken ct)
+        public async Task<IActionResult> Edit([FromRoute]int id,UpdatePlanViewModel updatedPlan, CancellationToken ct)
         {       
             //validate Data [Model State]
             if (!ModelState.IsValid)
