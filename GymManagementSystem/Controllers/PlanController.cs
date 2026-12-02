@@ -67,6 +67,15 @@ namespace GymManagementSystem.Controllers
         }
 
         #endregion
-
+        [HttpPost]
+        public async Task<IActionResult> ToggleStatus([FromRoute]int id, CancellationToken ct = default)
+        {
+            var result =await _planService.ToggleStatusAsync(id, ct);
+            if(!result)
+                TempData["ErrorMessage"] = "Plan status Cannot be Changed!";
+            else
+                TempData["SuccessMessage"] = "Plan status changed Successfully!";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

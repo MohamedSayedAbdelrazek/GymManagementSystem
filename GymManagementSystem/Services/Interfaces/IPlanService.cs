@@ -12,5 +12,8 @@ namespace GymManagementSystem.Services.Interfaces
 
         //Update Plan
         Task<bool> UpdatePlanAsync(int id, UpdatePlanViewModel updatedPlan, CancellationToken ct = default);
+        
+        //Toggle Status
+        Task<bool> ToggleStatusAsync(int id, CancellationToken ct = default);
     }
 }
