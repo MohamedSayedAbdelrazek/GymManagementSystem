@@ -19,9 +19,8 @@ namespace GymManagementSystem.Repositories.Plans
         public async Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default)
             => await _dbContext.Plans.FindAsync([id],ct);
 
-        public async Task<int> UpdateAsync(Plan plan, CancellationToken ct = default)
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
         {
-             //_dbContext.Plans.Update(plan);
             try
             {
                 return await _dbContext.SaveChangesAsync(ct);
