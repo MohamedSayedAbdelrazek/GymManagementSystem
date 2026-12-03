@@ -1,4 +1,5 @@
 using GymManagementSystem.Contexts;
+using GymManagementSystem.Repositories.Members;
 using GymManagementSystem.Repositories.Memberships;
 using GymManagementSystem.Repositories.Plans;
 using GymManagementSystem.Services.Classes;
@@ -19,9 +20,18 @@ namespace GymManagementSystem
             {
                 o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
             });
-            builder.Services.AddScoped<IplanRepository, PlanRepository>();
-            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+
+            #region Repository
+                builder.Services.AddScoped<IplanRepository, PlanRepository>();
+                builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+                builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            #endregion
+
+            #region Services
             builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>(); 
+            #endregion
+
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
