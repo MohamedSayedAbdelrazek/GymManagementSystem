@@ -31,21 +31,7 @@ namespace GymManagementSystem.Services.Classes
             if (member is null) 
                 return null;
 
-            var memberViewModel = new MemberDetailsViewModel()
-            {
-                Id = member.Id,
-                Name = member.Name,
-                Email = member.Email,
-                Phone = member.Phone,
-                Gender = member.Gender.ToString(),
-                DateOfBirth = member.DateOfBirth.ToShortDateString(),
-                Address = $"{member.Address.BuildingNumber} - {member.Address.City} - {member.Address.Street}",
-                PlanName = member.MemberSubscriptions.FirstOrDefault()?.Plan.Name,
-                MembershipStartDate = member.MemberSubscriptions.FirstOrDefault()?.StartDate.ToShortDateString(),
-                MembershipEndDate = member.MemberSubscriptions.FirstOrDefault()?.EndDate.ToShortDateString(),
-                MembershipStatus = member.MemberSubscriptions.FirstOrDefault()?.Status
-            };
-            return memberViewModel;
+            return _mapper.Map<MemberDetailsViewModel>(member);
         }
     }
 }

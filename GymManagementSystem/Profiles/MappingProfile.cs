@@ -9,6 +9,19 @@ namespace GymManagementSystem.Profiles
         public MappingProfile()
         {
             CreateMap<Member, MemberViewModel>();
+            CreateMap<Member, MemberDetailsViewModel>()
+                .ForMember(dest => dest.Address,
+                opt => opt.MapFrom(src => $"{src.Address.BuildingNumber} - {src.Address.City} - {src.Address.Street}"))
+                .ForMember(dest => dest.DateOfBirth,
+                opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()))
+                .ForMember(dest => dest.PlanName,
+                opt => opt.MapFrom(src => src.MemberSubscriptions.Select(M => M.Plan.Name).FirstOrDefault()))
+                .ForMember(dest => dest.MembershipStartDate,
+                opt => opt.MapFrom(src => src.MemberSubscriptions.Any() ? src.MemberSubscriptions.First().StartDate.ToShortDateString() : null))
+                .ForMember(dest => dest.MembershipEndDate,
+                opt => opt.MapFrom(src => src.MemberSubscriptions.Any() ? src.MemberSubscriptions.First().EndDate.ToShortDateString() : null))
+                .ForMember(dest => dest.MembershipStatus,
+                opt => opt.MapFrom(src => src.MemberSubscriptions.Any() ? src.MemberSubscriptions.First().Status : null));
         }
     }
 }
