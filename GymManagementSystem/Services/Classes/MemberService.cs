@@ -1,4 +1,6 @@
-﻿using GymManagementSystem.Repositories.Members;
+﻿using AutoMapper;
+using GymManagementSystem.Entities;
+using GymManagementSystem.Repositories.Members;
 using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViewModels.MemberViewModels;
 
@@ -7,24 +9,19 @@ namespace GymManagementSystem.Services.Classes
     public class MemberService : IMemberService
     {
         private readonly IMemberRepository _memberRepository;
+        private readonly IMapper _mapper;
 
-        public MemberService(IMemberRepository memberRepository)
+        public MemberService(IMemberRepository memberRepository , IMapper mapper)
         {
             _memberRepository = memberRepository;
+            _mapper = mapper;
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
         {
             var members = await _memberRepository.GetAllMembersAsync(ct);
 
-            return members.Select(m => new MemberViewModel()
-            {
-                Id = m.Id,
-                Name = m.Name,
-                Email = m.Email,
-                Phone = m.Phone,
-                Gender = m.Gender.ToString(),
-            });
+            return _mapper.Map<IEnumerable<Member>, IEnumerable<MemberViewModel>>(members);
         }
 
         public async Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int memberId, CancellationToken ct = default)
