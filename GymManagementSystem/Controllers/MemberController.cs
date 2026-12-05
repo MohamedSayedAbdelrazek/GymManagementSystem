@@ -29,5 +29,14 @@ namespace GymManagementSystem.Controllers
             }
             return View(member);
         }
+
+        #region Create
+        //Get Create
+        public async Task<IActionResult> Create()
+        {
+            return View();
+        }
+        #endregion
+
     }
 }
