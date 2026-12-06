@@ -17,6 +17,21 @@ namespace GymManagementSystem.Services.Classes
             _mapper = mapper;
         }
 
+        public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
+        {
+            var isOld = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.Now).AddYears(-16);
+            if (!isOld)
+                return false;
+
+            var emailExists = await _memberRepository.AnyAsync(m => m.Email == model.Email, ct);
+            var phoneExists = await _memberRepository.AnyAsync(m => m.Phone == model.Phone, ct);
+            if (emailExists || phoneExists)
+                return false;
+
+            var member = _mapper.Map<CreateMemberViewModel, Member>(model);
+            return await _memberRepository.AddAsync(member) > 0;
+        }
+
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
         {
             var members = await _memberRepository.GetAllMembersAsync(ct);
@@ -33,5 +48,6 @@ namespace GymManagementSystem.Services.Classes
 
             return _mapper.Map<MemberDetailsViewModel>(member);
         }
+
     }
 }

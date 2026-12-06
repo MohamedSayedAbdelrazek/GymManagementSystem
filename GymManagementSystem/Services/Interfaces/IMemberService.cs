@@ -9,5 +9,8 @@ namespace GymManagementSystem.Services.Interfaces
 
         //Get Member details with plan [Active - Upcoming] If exists
         Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int memberId, CancellationToken ct = default);
+
+        //Create Member
+        Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default);
     }
 }

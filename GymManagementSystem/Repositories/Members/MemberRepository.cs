@@ -1,6 +1,7 @@
 ﻿using GymManagementSystem.Contexts;
 using GymManagementSystem.Entities;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories.Members
 {
@@ -12,6 +13,25 @@ namespace GymManagementSystem.Repositories.Members
         {
             _dbContext = dbContext;
         }
+
+        public async Task<int> AddAsync(Member model, CancellationToken ct = default)
+        {
+            model.Photo = "avatar01";
+             _dbContext.Members.Add(model);
+            try
+            {
+                return await _dbContext.SaveChangesAsync();
+            }
+            catch(DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+        }
+
+        public async Task<bool> AnyAsync(Expression<Func<Member, bool>> expression, CancellationToken ct = default)
+            =>  await _dbContext.Members.AnyAsync(expression, ct);
+        
 
         public async Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default)
             =>  await _dbContext.Members.AsNoTracking().ToListAsync(ct);

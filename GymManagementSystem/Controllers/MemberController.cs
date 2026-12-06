@@ -1,4 +1,5 @@
 ﻿using GymManagementSystem.Services.Interfaces;
+using GymManagementSystem.ViewModels.MemberViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagementSystem.Controllers
@@ -35,6 +36,26 @@ namespace GymManagementSystem.Controllers
         public async Task<IActionResult> Create()
         {
             return View();
+        }
+
+        //Post Create
+        [HttpPost]
+        public async Task<IActionResult>Create(CreateMemberViewModel model, CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var result =await _memberService.CreateMemberAsync(model, ct);
+            if(result)
+            {
+                TempData["SuccessMessage"] = "Member Created";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                ModelState.AddModelError(string.Empty, "Email or Phone or DateOfBirth Invalid");
+                return View(model);
+            }
         }
         #endregion
 

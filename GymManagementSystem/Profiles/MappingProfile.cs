@@ -23,6 +23,14 @@ namespace GymManagementSystem.Profiles
                 opt => opt.MapFrom(src => src.MemberSubscriptions.Any() ? src.MemberSubscriptions.First().EndDate.ToShortDateString() : null))
                 .ForMember(dest => dest.MembershipStatus,
                 opt => opt.MapFrom(src => src.MemberSubscriptions.Any() ? src.MemberSubscriptions.First().Status : null));
+            CreateMap<CreateMemberViewModel, Member>()
+                .ForMember(dest => dest.Address,
+                opt => opt.MapFrom(src => new Address()
+                {
+                    City = src.City,
+                    BuildingNumber = src.BuildingNumber,
+                    Street = src.Street
+                }));
 
             CreateMap<Plan, PlanViewModel>();
             CreateMap<Plan, UpdatePlanViewModel>();
