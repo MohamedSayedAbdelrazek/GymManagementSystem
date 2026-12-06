@@ -9,6 +9,12 @@ namespace GymManagementSystem.Profiles
     {
         public MappingProfile()
         {
+            MapMember();
+            MapPlan();
+        }
+
+        private void MapMember()
+        {
             CreateMap<Member, MemberViewModel>();
             CreateMap<Member, MemberDetailsViewModel>()
                 .ForMember(dest => dest.Address,
@@ -31,6 +37,11 @@ namespace GymManagementSystem.Profiles
                     BuildingNumber = src.BuildingNumber,
                     Street = src.Street
                 }));
+        }
+
+        private void MapPlan()
+        {
+
 
             CreateMap<Plan, PlanViewModel>();
             CreateMap<Plan, UpdatePlanViewModel>();
@@ -38,5 +49,6 @@ namespace GymManagementSystem.Profiles
                 .ForMember(dest => dest.Name,
                 opt => opt.Ignore());
         }
+
     }
 }
