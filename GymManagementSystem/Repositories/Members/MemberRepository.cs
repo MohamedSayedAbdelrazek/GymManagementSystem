@@ -17,16 +17,8 @@ namespace GymManagementSystem.Repositories.Members
         public async Task<int> AddAsync(Member model, CancellationToken ct = default)
         {
             model.Photo = "avatar01";
-             _dbContext.Members.Add(model);
-            try
-            {
-                return await _dbContext.SaveChangesAsync();
-            }
-            catch(DbUpdateException ex)
-            {
-                Console.WriteLine(ex);
-                return 0;
-            }
+            _dbContext.Members.Add(model);
+            return await SaveAsync(ct);
         }
 
         public async Task<bool> AnyAsync(Expression<Func<Member, bool>> expression, CancellationToken ct = default)
@@ -35,15 +27,7 @@ namespace GymManagementSystem.Repositories.Members
         public async Task<int> DeleteAsync(Member member, CancellationToken ct = default)
         {
             _dbContext.Members.Remove(member);
-            try
-            {
-                return await _dbContext.SaveChangesAsync(ct);
-            }
-            catch (DbUpdateException ex)
-            {
-                Console.WriteLine(ex);
-                return 0;
-            }
+            return await SaveAsync(ct);
         }
 
         public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> expression,bool tracking = false, CancellationToken ct = default)
@@ -71,11 +55,16 @@ namespace GymManagementSystem.Repositories.Members
 
         public async Task<int> UpdateAsync(CancellationToken ct = default)
         {
+            return await SaveAsync(ct);
+        }
+
+        private async Task<int> SaveAsync(CancellationToken ct)
+        {
             try
             {
                 return await _dbContext.SaveChangesAsync(ct);
             }
-            catch(DbUpdateException ex)
+            catch (DbUpdateException ex)
             {
                 Console.WriteLine(ex);
                 return 0;
