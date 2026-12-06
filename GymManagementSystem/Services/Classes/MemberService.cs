@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories.Members;
+using GymManagementSystem.Repositories.Memberships;
 using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViewModels.MemberViewModels;
 
@@ -10,11 +11,13 @@ namespace GymManagementSystem.Services.Classes
     {
         private readonly IMemberRepository _memberRepository;
         private readonly IMapper _mapper;
+        private readonly IMembershipRepository _membershipRepository;
 
-        public MemberService(IMemberRepository memberRepository , IMapper mapper)
+        public MemberService(IMemberRepository memberRepository , IMapper mapper, IMembershipRepository membershipRepository)
         {
             _memberRepository = memberRepository;
             _mapper = mapper;
+            _membershipRepository = membershipRepository;
         }
 
         public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
@@ -57,6 +60,17 @@ namespace GymManagementSystem.Services.Classes
                 return null;
 
             return _mapper.Map<Member,UpdateMemberViewModel>(member);
+        }
+
+        public async Task<bool> RemoveMemberAsync(int id, CancellationToken ct = default)
+        {
+            
+            var hasActiveMembership = await _membershipRepository.AnyAsync(ms => ms.MemberId == id && ms.EndDate > DateTime.Now, ct);
+            if (hasActiveMembership)
+                return false;
+
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id, true, ct);
+            return await _memberRepository.DeleteAsync(member, ct) > 0;
         }
 
         public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken ct = default)
