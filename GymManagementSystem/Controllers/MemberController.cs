@@ -59,5 +59,22 @@ namespace GymManagementSystem.Controllers
         }
         #endregion
 
+        #region Edit
+
+        [HttpGet]
+        public async Task< IActionResult> Edit([FromRoute] int id, CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberToUpdateAsync(id, ct);
+            if(member is null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+        }
+
+        //[HttpPost]
+        #endregion
+
     }
 }

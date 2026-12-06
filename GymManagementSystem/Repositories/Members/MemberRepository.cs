@@ -31,7 +31,14 @@ namespace GymManagementSystem.Repositories.Members
 
         public async Task<bool> AnyAsync(Expression<Func<Member, bool>> expression, CancellationToken ct = default)
             =>  await _dbContext.Members.AnyAsync(expression, ct);
-        
+
+        public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> expression,bool tracking = false, CancellationToken ct = default)
+        {
+            IQueryable<Member> query = _dbContext.Members;
+            if (!tracking)
+                query = query.AsNoTracking();
+            return await query.FirstOrDefaultAsync(expression, ct);
+        }
 
         public async Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default)
             =>  await _dbContext.Members.AsNoTracking().ToListAsync(ct);
