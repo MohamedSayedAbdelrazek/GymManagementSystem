@@ -93,5 +93,19 @@ namespace GymManagementSystem.Controllers
         }
         #endregion
 
+        #region Delete
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id, CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberDetailsAsync(id, ct);
+            if(member is null)
+            {
+                TempData["ErrorMessage"] = "Member not found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+        }
+        #endregion
+
     }
 }
