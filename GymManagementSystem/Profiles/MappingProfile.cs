@@ -72,6 +72,16 @@ namespace GymManagementSystem.Profiles
             CreateMap<Trainer, TrainerDetailsViewModel>()
                 .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()))
                 .ForMember(dest => dest.HireDate, opt => opt.MapFrom(src => src.HireDate.ToShortDateString()));
+            CreateMap<CreateTrainerViewModel, Trainer>()
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address()
+                {
+                    BuildingNumber = src.BuildingNumber,
+                    City = src.City,
+                    Street = src.Street
+                }))
+                .ForMember(dest => dest.HireDate, opt => opt.MapFrom(src => DateTime.Now));
+            
+
         }
 
     }

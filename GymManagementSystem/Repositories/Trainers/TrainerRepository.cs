@@ -27,5 +27,29 @@ namespace GymManagementSystem.Repositories.Trainers
                 query = query.AsNoTracking();
             return await query.FirstOrDefaultAsync(expression, ct);
         }
+
+        public Task<bool> AnyAsync(Expression<Func<Trainer, bool>> expression, CancellationToken ct = default)
+        {
+            return _dbcontext.Trainers.AnyAsync(expression, ct);
+        }
+
+        public async Task<bool> AddAsync(Trainer trainer, CancellationToken ct = default)
+        {
+            _dbcontext.Trainers.Add(trainer);
+            return await SaveAsync(ct) > 0;
+        }
+
+        private async Task<int> SaveAsync(CancellationToken ct)
+        {
+            try
+            {
+                return await _dbcontext.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+        }
     }
 }

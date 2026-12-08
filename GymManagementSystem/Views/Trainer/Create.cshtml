@@ -11,8 +11,7 @@
 </div>
 
 <form asp-action="Create" method="post" class="card-r form-card">
-    
-
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
     <div class="form-section">
         <h2 class="form-section-title">Personal info</h2>
         <p class="form-section-hint">Email and phone must be unique.</p>
@@ -20,22 +19,22 @@
             <div class="field full">
                 <label for="Name">Full name</label>
                 <input asp-for="Name" class="input-r" placeholder="e.g. Mona Adel" />
-                <span class="field-error"></span>
+                <span class="field-error" asp-validation-for="Name"></span>
             </div>
             <div class="field">
                 <label for="Email">Email</label>
                 <input asp-for="Email" class="input-r" placeholder="name@example.com" />
-                <span class="field-error"></span>
+                <span class="field-error" asp-validation-for="Email"></span>
             </div>
             <div class="field">
                 <label for="Phone">Phone</label>
                 <input asp-for="Phone" class="input-r" placeholder="01xxxxxxxxx" />
-                <span class="field-error"></span>
+                <span class="field-error" asp-validation-for="Phone"></span>
             </div>
             <div class="field">
                 <label for="DateOfBirth">Date of Birth</label>
                 <input asp-for="DateOfBirth" class="input-r" />
-                <span class="field-error"></span>
+                <span class="field-error" asp-validation-for="DateOfBirth"></span>
             </div>
             <div class="field">
                 <label>Gender</label>
@@ -43,14 +42,14 @@
                     <label><input type="radio" asp-for="Gender" value="@Gender.Male" /><span><i class="bi bi-gender-male"></i> Male</span></label>
                     <label><input type="radio" asp-for="Gender" value="@Gender.Female" /><span><i class="bi bi-gender-female"></i> Female</span></label>
                 </div>
-                <span class="field-error"></span>
+                <span class="field-error" asp-validation-for="Gender"></span>
             </div>
             <div class="field full">
                 <label for="Specialties">Specialties</label>
                 <select asp-for="Specialties" asp-items="Html.GetEnumSelectList<Specialties>()" class="input-r">
                     <option value="0">Choose a specialty</option>
                 </select>
-                <span class="field-error"></span>
+                <span class="field-error" asp-validation-for="Specialties"></span>
             </div>
         </div>
     </div>
@@ -62,17 +61,17 @@
             <div class="field">
                 <label for="BuildingNumber">Building Number</label>
                 <input asp-for="BuildingNumber" class="input-r" min="1" max="9000" />
-                <span class="field-error"></span>
+                <span class="field-error" asp-validation-for="BuildingNumber"></span>
             </div>
             <div class="field">
                 <label for="Street">Street</label>
                 <input asp-for="Street" class="input-r" />
-                <span class="field-error"></span>
+                <span class="field-error" asp-validation-for="Street"></span>
             </div>
             <div class="field">
                 <label for="City">City</label>
                 <input asp-for="City" class="input-r" />
-                <span class="field-error"></span>
+                <span class="field-error" asp-validation-for="City"></span>
             </div>
         </div>
     </div>

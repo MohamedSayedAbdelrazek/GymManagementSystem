@@ -1,4 +1,5 @@
 ﻿using GymManagementSystem.Services.Interfaces;
+using GymManagementSystem.ViewModels.TrainerViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagementSystem.Controllers
@@ -37,6 +38,24 @@ namespace GymManagementSystem.Controllers
             return View();
         }
 
+        [HttpPost]
+        public async Task<IActionResult>Create(CreateTrainerViewModel model , CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            bool result = await _trainerService.CreateTrainerAsync(model, ct);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Trainer Created Successfully!";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                ModelState.AddModelError(string.Empty, "There is Incorrect Credintial!");
+                return View(model);
+            }
+        }
         #endregion
     }
 }
