@@ -28,5 +28,15 @@ namespace GymManagementSystem.Controllers
             }
             return View(trainer);
         }
+
+        #region Create
+
+        [HttpGet]
+        public async Task<IActionResult> Create(CancellationToken ct = default)
+        {
+            return View();
+        }
+
+        #endregion
     }
 }
