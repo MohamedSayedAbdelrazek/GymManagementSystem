@@ -2,6 +2,7 @@
 using GymManagementSystem.Entities;
 using GymManagementSystem.ViewModels.MemberViewModels;
 using GymManagementSystem.ViewModels.PlanViewModels;
+using GymManagementSystem.ViewModels.TrainerViewModels;
 
 namespace GymManagementSystem.Profiles
 {
@@ -11,6 +12,7 @@ namespace GymManagementSystem.Profiles
         {
             MapMember();
             MapPlan();
+            MapTrainer();
         }
 
         private void MapMember()
@@ -62,6 +64,11 @@ namespace GymManagementSystem.Profiles
             CreateMap<UpdatePlanViewModel, Plan>()
                 .ForMember(dest => dest.Name,
                 opt => opt.Ignore());
+        }
+
+        private void MapTrainer()
+        {
+            CreateMap<Trainer, TrainerViewModel>();
         }
 
     }

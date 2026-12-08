@@ -3,6 +3,7 @@ using GymManagementSystem.Profiles;
 using GymManagementSystem.Repositories.Members;
 using GymManagementSystem.Repositories.Memberships;
 using GymManagementSystem.Repositories.Plans;
+using GymManagementSystem.Repositories.Trainers;
 using GymManagementSystem.Services.Classes;
 using GymManagementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -26,11 +27,13 @@ namespace GymManagementSystem
                 builder.Services.AddScoped<IplanRepository, PlanRepository>();
                 builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
                 builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+                builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             #endregion
 
             #region Services
             builder.Services.AddScoped<IPlanService, PlanService>();
-            builder.Services.AddScoped<IMemberService, MemberService>(); 
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
             #endregion
 
             builder.Services.AddDbContext<GymDbContext>(options =>
