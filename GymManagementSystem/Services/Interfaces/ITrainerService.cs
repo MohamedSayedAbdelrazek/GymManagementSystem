@@ -6,5 +6,6 @@ namespace GymManagementSystem.Services.Interfaces
     public interface ITrainerService
     {
         Task<IEnumerable<TrainerViewModel>> GetAllTrainersAsync(CancellationToken ct = default);
+        Task<TrainerDetailsViewModel?> GetTrainerDetailsAsync(int id, CancellationToken ct = default);
     }
 }

@@ -45,7 +45,7 @@ else
                                                                       .Select(name => char.ToUpper(name[0])))
                     </span>
                     <div style="min-width:0">
-                        <a class="person-name" asp-action="View">@trainer.Name</a>
+                        <a class="person-name" asp-action="View" asp-route-id="@trainer.Id">@trainer.Name</a>
                         <div style="margin-top:6px"><span class="badge-r badge-navy no-dot">Strength &amp; Conditioning</span></div>
                     </div>
                 </div>

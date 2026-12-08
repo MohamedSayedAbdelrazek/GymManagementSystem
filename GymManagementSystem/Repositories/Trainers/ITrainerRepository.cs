@@ -1,9 +1,11 @@
 ﻿using GymManagementSystem.Entities;
+using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories.Trainers
 {
     public interface ITrainerRepository
     {
         Task<IEnumerable<Trainer>> GetAllTrainersAsync(CancellationToken ct = default);
+        Task<Trainer?> FirstOrDefaultAsync(Expression<Func<Trainer, bool>> expression, bool tracking = false, CancellationToken ct = default);
     }
 }
