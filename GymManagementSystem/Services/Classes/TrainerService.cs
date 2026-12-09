@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using AutoMapper.Execution;
 using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories.Trainers;
 using GymManagementSystem.Services.Interfaces;
@@ -57,6 +58,28 @@ namespace GymManagementSystem.Services.Classes
             if (trainer is null)
                 return null;
             return _mapper.Map<Trainer, UpdateTrainerViewModel>(trainer);
+        }
+
+        public async Task<bool> UpdateTrainerAsync(int id, UpdateTrainerViewModel model, CancellationToken ct = default)
+        {
+
+            var emailExists = await _trainerRepository.AnyAsync(t => t.Email == model.Email && t.Id != id, ct);
+            if (emailExists)
+                return false;
+
+            var phoneExists = await _trainerRepository.AnyAsync(t => t.Phone == model.Phone && t.Id != id, ct);
+            if (phoneExists)
+                return false;
+
+
+            var trainer = await _trainerRepository.FirstOrDefaultAsync(t=>t.Id == id,true,ct);
+            if (trainer is null)
+                return false;
+
+            _mapper.Map(model, trainer);
+            trainer.UpdatedAt = DateTime.UtcNow;
+
+            return await _trainerRepository.UpdateAsync(ct) > 0;
         }
     }
 }

@@ -39,6 +39,12 @@ namespace GymManagementSystem.Repositories.Trainers
             return await SaveAsync(ct) > 0;
         }
 
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            return await SaveAsync(ct);
+        }
+
         private async Task<int> SaveAsync(CancellationToken ct)
         {
             try

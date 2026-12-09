@@ -37,6 +37,8 @@ namespace GymManagementSystem.ViewModels.TrainerViewModels
         [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Street can only contain letters, numbers, and spaces")]
 
         public string Street { get; set; } = default!;
+        [Range(1, 100)]
+        [EnumDataType(typeof(Specialties))]
         public Specialties Specialties { get; set; }
     }
 }
