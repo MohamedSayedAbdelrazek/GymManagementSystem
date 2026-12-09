@@ -3,6 +3,7 @@ using GymManagementSystem.Profiles;
 using GymManagementSystem.Repositories.Members;
 using GymManagementSystem.Repositories.Memberships;
 using GymManagementSystem.Repositories.Plans;
+using GymManagementSystem.Repositories.Sessions;
 using GymManagementSystem.Repositories.Trainers;
 using GymManagementSystem.Services.Classes;
 using GymManagementSystem.Services.Interfaces;
@@ -28,6 +29,7 @@ namespace GymManagementSystem
                 builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
                 builder.Services.AddScoped<IMemberRepository, MemberRepository>();
                 builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+                builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             #endregion
 
             #region Services

@@ -10,5 +10,6 @@ namespace GymManagementSystem.Repositories.Trainers
         Task<bool> AnyAsync(Expression<Func<Trainer, bool>> expression, CancellationToken ct = default);
         Task<bool> AddAsync(Trainer trainer, CancellationToken ct = default);
         Task<int> UpdateAsync(CancellationToken ct = default);
+        Task<int> DeleteAsync(Trainer trainer, CancellationToken ct = default);
     } 
 }
