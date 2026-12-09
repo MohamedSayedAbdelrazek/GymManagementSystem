@@ -1,7 +1,7 @@
 ﻿using GymManagementSystem.Entities;
 using System.Linq.Expressions;
 
-namespace GymManagementSystem.Repositories.Sessions
+namespace GymManagementSystem.Repositories.Interfaces
 {
     public interface ISessionRepository
     {

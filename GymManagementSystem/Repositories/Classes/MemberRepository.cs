@@ -1,9 +1,10 @@
 ﻿using GymManagementSystem.Contexts;
 using GymManagementSystem.Entities;
+using GymManagementSystem.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
-namespace GymManagementSystem.Repositories.Members
+namespace GymManagementSystem.Repositories.Classes
 {
     public class MemberRepository : IMemberRepository
     {
@@ -38,7 +39,7 @@ namespace GymManagementSystem.Repositories.Members
             return await query.FirstOrDefaultAsync(expression, ct);
         }
 
-        public async Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
             =>  await _dbContext.Members.AsNoTracking().ToListAsync(ct);
         
 

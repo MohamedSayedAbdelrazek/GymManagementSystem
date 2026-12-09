@@ -1,9 +1,9 @@
-﻿
-using GymManagementSystem.Contexts;
+﻿using GymManagementSystem.Contexts;
 using GymManagementSystem.Entities;
+using GymManagementSystem.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace GymManagementSystem.Repositories.Plans
+namespace GymManagementSystem.Repositories.Classes
 {
     public class PlanRepository : IplanRepository
     {
@@ -13,7 +13,7 @@ namespace GymManagementSystem.Repositories.Plans
             _dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
             => await _dbContext.Plans.AsNoTracking().ToListAsync();
 
         public async Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default)

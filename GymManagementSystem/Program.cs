@@ -1,11 +1,8 @@
 using GymManagementSystem.Contexts;
 using GymManagementSystem.DataSeeding;
 using GymManagementSystem.Profiles;
-using GymManagementSystem.Repositories.Members;
-using GymManagementSystem.Repositories.Memberships;
-using GymManagementSystem.Repositories.Plans;
-using GymManagementSystem.Repositories.Sessions;
-using GymManagementSystem.Repositories.Trainers;
+using GymManagementSystem.Repositories.Classes;
+using GymManagementSystem.Repositories.Interfaces;
 using GymManagementSystem.Services.Classes;
 using GymManagementSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -15,7 +12,7 @@ namespace GymManagementSystem
 {
     public class Program
     {
-        public async static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 

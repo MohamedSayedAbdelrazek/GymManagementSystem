@@ -1,7 +1,7 @@
 ﻿using GymManagementSystem.Contexts;
 using GymManagementSystem.Entities;
-using GymManagementSystem.Repositories.Memberships;
-using GymManagementSystem.Repositories.Plans;
+using GymManagementSystem.Repositories.Interfaces;
+using GymManagementSystem.Repositories.Classes;
 using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViewModels.PlanViewModels;
 using Microsoft.AspNetCore.Mvc;

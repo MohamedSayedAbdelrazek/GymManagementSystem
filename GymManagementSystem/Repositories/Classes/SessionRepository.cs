@@ -1,10 +1,11 @@
 ﻿using GymManagementSystem.Contexts;
 using GymManagementSystem.Entities;
-using GymManagementSystem.Repositories.Plans;
+using GymManagementSystem.Repositories.Interfaces;
+using GymManagementSystem.Repositories.Classes;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
-namespace GymManagementSystem.Repositories.Sessions
+namespace GymManagementSystem.Repositories.Classes
 {
     public class SessionRepository:ISessionRepository
     {
