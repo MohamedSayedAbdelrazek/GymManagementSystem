@@ -28,6 +28,7 @@ namespace GymManagementSystem
                 builder.Services.AddScoped<IMemberRepository, MemberRepository>();
                 builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
                 builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+                builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             #endregion
 
             #region Services

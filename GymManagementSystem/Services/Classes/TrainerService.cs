@@ -36,7 +36,7 @@ namespace GymManagementSystem.Services.Classes
 
             var trainer = _mapper.Map<CreateTrainerViewModel, Trainer>(model);
 
-            return await _trainerRepository.AddAsync(trainer, ct);
+            return await _trainerRepository.AddAsync(trainer, ct) > 0;
             
         }
 

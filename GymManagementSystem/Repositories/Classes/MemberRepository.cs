@@ -6,42 +6,12 @@ using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories.Classes
 {
-    public class MemberRepository : IMemberRepository
+    public class MemberRepository :GenericRepository<Member>, IMemberRepository
     {
-        private readonly GymDbContext _dbContext;
 
-        public MemberRepository(GymDbContext dbContext)
+        public MemberRepository(GymDbContext dbContext) : base(dbContext)
         {
-            _dbContext = dbContext;
         }
-
-        public async Task<int> AddAsync(Member model, CancellationToken ct = default)
-        {
-            model.Photo = "avatar01";
-            _dbContext.Members.Add(model);
-            return await SaveAsync(ct);
-        }
-
-        public async Task<bool> AnyAsync(Expression<Func<Member, bool>> expression, CancellationToken ct = default)
-            =>  await _dbContext.Members.AnyAsync(expression, ct);
-
-        public async Task<int> DeleteAsync(Member member, CancellationToken ct = default)
-        {
-            _dbContext.Members.Remove(member);
-            return await SaveAsync(ct);
-        }
-
-        public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> expression,bool tracking = false, CancellationToken ct = default)
-        {
-            IQueryable<Member> query = _dbContext.Members;
-            if (!tracking)
-                query = query.AsNoTracking();
-            return await query.FirstOrDefaultAsync(expression, ct);
-        }
-
-        public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
-            =>  await _dbContext.Members.AsNoTracking().ToListAsync(ct);
-        
 
         public async Task<Member?> GetMemberByIdWithCurrentOrUpcomingMembershipAsync(int id,DateTime now,  CancellationToken ct = default)
         {
@@ -52,24 +22,6 @@ namespace GymManagementSystem.Repositories.Classes
                     .Take(1))
                 .ThenInclude(ms => ms.Plan)
                 .FirstOrDefaultAsync(m => m.Id == id,ct);
-        }
-
-        public async Task<int> UpdateAsync(CancellationToken ct = default)
-        {
-            return await SaveAsync(ct);
-        }
-
-        private async Task<int> SaveAsync(CancellationToken ct)
-        {
-            try
-            {
-                return await _dbContext.SaveChangesAsync(ct);
-            }
-            catch (DbUpdateException ex)
-            {
-                Console.WriteLine(ex);
-                return 0;
-            }
         }
     }
 }
