@@ -17,7 +17,7 @@ namespace GymManagementSystem.Repositories.Trainers
 
         public async Task<IEnumerable<Trainer>> GetAllTrainersAsync(CancellationToken ct = default)
         {
-            return await _dbcontext.Trainers.AsNoTracking().ToListAsync();
+            return await _dbcontext.Trainers.AsNoTracking().ToListAsync(ct);
         }
 
         public async Task<Trainer?> FirstOrDefaultAsync(Expression<Func<Trainer, bool>> expression, bool tracking = false, CancellationToken ct = default)

@@ -23,11 +23,11 @@ namespace GymManagementSystem.Services.Classes
             if (!isOld)
                 return false;
 
-            bool EmailExists =await _trainerRepository.AnyAsync(t => t.Email == model.Email);
+            bool EmailExists =await _trainerRepository.AnyAsync(t => t.Email == model.Email,ct);
             if (EmailExists)
                 return false;
 
-            bool PhoneExists = await _trainerRepository.AnyAsync(t => t.Phone == model.Phone);
+            bool PhoneExists = await _trainerRepository.AnyAsync(t => t.Phone == model.Phone,ct);
             if (PhoneExists)
                 return false;
 
@@ -49,6 +49,14 @@ namespace GymManagementSystem.Services.Classes
             if (trainer is null)
                 return null;
             return _mapper.Map<Trainer, TrainerDetailsViewModel>(trainer);
+        }
+
+        public async Task<UpdateTrainerViewModel?> GetTrainerToUpdateAsync(int id, CancellationToken ct = default)
+        {
+            var trainer = await _trainerRepository.FirstOrDefaultAsync(t => t.Id == id,false,ct);
+            if (trainer is null)
+                return null;
+            return _mapper.Map<Trainer, UpdateTrainerViewModel>(trainer);
         }
     }
 }

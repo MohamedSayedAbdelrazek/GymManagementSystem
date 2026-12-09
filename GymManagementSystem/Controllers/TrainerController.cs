@@ -52,9 +52,24 @@ namespace GymManagementSystem.Controllers
             }
             else
             {
-                ModelState.AddModelError(string.Empty, "There is Incorrect Credintial!");
+                ModelState.AddModelError(string.Empty, "Unable to create trainer. Email or phone already exists, or the trainer must be at least 16 years old.");
                 return View(model);
             }
+        }
+        #endregion
+
+        #region Edit
+
+        [HttpGet]
+        public async Task<IActionResult> Edit([FromRoute]int id,CancellationToken ct = default)
+        {
+            var trainer =await _trainerService.GetTrainerToUpdateAsync(id, ct);
+            if(trainer is null)
+            {
+                TempData["ErrorMessage"] = "Trainer not found!";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(trainer);
         }
         #endregion
     }
