@@ -92,5 +92,20 @@ namespace GymManagementSystem.Controllers
             }
         }
         #endregion
+
+        #region Delete
+
+        public async Task<IActionResult> Delete( [FromRoute] int id, CancellationToken ct = default )
+        {
+            var trainer = await _trainerService.GetTrainerDetailsAsync(id, ct);
+            if(trainer is null)
+            {
+                TempData["ErrorMessage"] = "Trainer not found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(trainer);
+        }
+
+        #endregion
     }
 }

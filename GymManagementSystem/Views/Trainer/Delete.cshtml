@@ -1,0 +1,32 @@
+﻿@model TrainerDetailsViewModel
+@{
+    ViewData["Title"] = "Delete Trainer";
+}
+
+<div class="card-r confirm-card">
+    <div class="confirm-icon"><i class="bi bi-trash3"></i></div>
+    <h2>Delete this trainer?</h2>
+    <p>This can't be undone.</p>
+
+    <div class="confirm-summary">
+        <span class="avatar">
+            @string.Concat(Model.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                                                                    .Take(2)
+                                                                    .Select(name => char.ToUpper(name[0])))
+        </span>
+        <div>
+            <div class="fw-800">@Model.Name</div>
+            <div class="muted" style="font-size:13.5px">@Model.Specialties · @Model.Email</div>
+        </div>
+    </div>
+
+    <div class="callout" style="text-align:left;margin-bottom:22px">
+        <i class="bi bi-info-circle"></i>
+        <div>Trainers who have <strong>any sessions</strong> on record (past or upcoming) can't be deleted, to keep the schedule history intact.</div>
+    </div>
+
+    <form asp-action="Delete" method="post" class="confirm-actions">
+        <a class="btn-r btn-outline-r" asp-action="Index">Keep trainer</a>
+        <button type="submit" class="btn-r btn-danger-r"><i class="bi bi-trash3"></i> Delete</button>
+    </form>
+</div>
