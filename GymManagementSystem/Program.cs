@@ -1,4 +1,5 @@
 using GymManagementSystem.Contexts;
+using GymManagementSystem.DataSeeding;
 using GymManagementSystem.Profiles;
 using GymManagementSystem.Repositories.Members;
 using GymManagementSystem.Repositories.Memberships;
@@ -14,7 +15,7 @@ namespace GymManagementSystem
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public async static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -49,6 +50,10 @@ namespace GymManagementSystem
                 config.AddProfile(new MappingProfile());
             });
             var app = builder.Build();
+
+            #region Data Seeding And Migrate Database
+            await app.MigrateAndSeedingDatabaseAsync();
+            #endregion
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
