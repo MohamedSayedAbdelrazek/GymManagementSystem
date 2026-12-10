@@ -6,29 +6,11 @@ using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories.Classes
 {
-    public class MembershipRepository : IMembershipRepository
+    public class MembershipRepository : GenericRepository<Membership>, IMembershipRepository
     {
-        private readonly GymDbContext _dbContext;
-
-        public MembershipRepository(GymDbContext dbContext)
-        => _dbContext = dbContext;
-
-        public async Task<int> AddAsync(Membership membership, CancellationToken ct = default)
-        {
-            _dbContext.Memberships.Add(membership);
-            try
-            {
-                return await _dbContext.SaveChangesAsync(ct);
-            }
-            catch (DbUpdateException ex)
-            {
-                Console.WriteLine(ex);
-                return 0;
-            }
+        public MembershipRepository(GymDbContext dbContext):base(dbContext)
+        { 
         }
-
-        public Task<bool> AnyAsync(Expression<Func<Membership, bool>> expression, CancellationToken ct)
-            => _dbContext.Memberships.AnyAsync(expression, ct);
 
         public async Task<IEnumerable<Membership>> GetAllMembershipsWithMemberAndPlanAsync(CancellationToken ct = default)
         {

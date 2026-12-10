@@ -59,5 +59,22 @@ namespace GymManagementSystem.Controllers
             ViewBag.Members = new SelectList(await _membershipService.GetAllMembersForSelectListAsync(ct), "Id", "Name");
         }
         #endregion
+
+
+        #region Cancel
+        public async Task<IActionResult> Cancel(int id, CancellationToken ct = default)
+        {
+            var result = await _membershipService.CancelMembershipAsync(id, ct);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Membership canceled successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed to cancel membership. Please try again.";
+            }
+            return RedirectToAction(nameof(Index));
+        }
+        #endregion
     }
 }

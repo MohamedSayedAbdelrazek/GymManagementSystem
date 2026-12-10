@@ -21,6 +21,28 @@ namespace GymManagementSystem.Services.Classes
             _memberRepository = memberRepository;
         }
 
+        public async Task<bool> CancelMembershipAsync(int membershipId, CancellationToken ct = default)
+        {
+            var now = DateTime.UtcNow;
+            var membership = await _membershipRepository.FirstOrDefaultAsync(m => m.Id == membershipId && m.EndDate > now,true, ct);
+            if(membership is null)
+                return false;
+
+            //Check StartDate
+            if(membership.StartDate > now)
+            {
+                //Upcoming -> Delete
+                return await _membershipRepository.DeleteAsync(membership, ct) > 0;
+            }
+            else
+            {
+                //Active -> update EndDate to Today
+                membership.EndDate = now;
+                membership.UpdatedAt = now;
+                return await _membershipRepository.UpdateAsync(ct) > 0;
+            }
+        }
+
         public async Task<bool> CreateMembershipAsync(CreateMembershipViewModel model, CancellationToken ct = default)
         {
             if(!await _memberRepository.AnyAsync(m => m.Id == model.MemberId, ct))
