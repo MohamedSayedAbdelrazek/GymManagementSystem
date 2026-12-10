@@ -35,6 +35,7 @@ namespace GymManagementSystem
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<IMembershipService, MembershipService>();
             #endregion
 
             builder.Services.AddDbContext<GymDbContext>(options =>

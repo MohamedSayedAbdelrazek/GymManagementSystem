@@ -6,5 +6,6 @@ namespace GymManagementSystem.Repositories.Interfaces
     public interface IMembershipRepository
     {
         Task<bool> AnyAsync(Expression<Func<Membership,bool>> expression, CancellationToken ct);
+        Task<IEnumerable<Membership>> GetAllMembershipsWithMemberAndPlanAsync(CancellationToken ct = default);
     }
 }
