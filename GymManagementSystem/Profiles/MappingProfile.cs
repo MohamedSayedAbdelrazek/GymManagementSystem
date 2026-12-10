@@ -102,6 +102,8 @@ namespace GymManagementSystem.Profiles
         private void MapMembership()
         {
             CreateMap<Membership, MembershipViewModel>();
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>(); 
         }
     }
 }
