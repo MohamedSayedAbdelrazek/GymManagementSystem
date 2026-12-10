@@ -22,14 +22,41 @@ namespace GymManagementSystem.Controllers
         [HttpGet]
         public async Task<IActionResult> Create(int? memberId, CancellationToken ct = default)
         {
-            ViewBag.Plans = new SelectList(await _membershipService.GetAllPlansForSelectListAsync(ct), "Id", "Name");
-            ViewBag.Members = new SelectList(await _membershipService.GetAllMembersForSelectListAsync(ct), "Id", "Name");
-            
+            await PopulateDropDownAsync(ct);
             return View(new CreateMembershipViewModel()
             {
                 MemberId = memberId ?? 0,
                 StartDate = DateTime.Today
             });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateMembershipViewModel model, CancellationToken ct = default)
+        {
+            if(!ModelState.IsValid)
+            {
+                await PopulateDropDownAsync(ct);
+                return View(model);
+            }
+
+            var result = await _membershipService.CreateMembershipAsync(model, ct);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Membership created successfully.";
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                ModelState.AddModelError(string.Empty, "Failed to create membership. Please check the details and try again.");
+                await PopulateDropDownAsync(ct);
+                return View(model);
+            }
+        }
+
+        private async Task PopulateDropDownAsync(CancellationToken ct)
+        {
+            ViewBag.Plans = new SelectList(await _membershipService.GetAllPlansForSelectListAsync(ct), "Id", "Name");
+            ViewBag.Members = new SelectList(await _membershipService.GetAllMembersForSelectListAsync(ct), "Id", "Name");
         }
         #endregion
     }

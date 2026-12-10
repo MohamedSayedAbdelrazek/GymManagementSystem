@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories.Interfaces;
 using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViewModels.MembershipViewModels;
@@ -18,6 +19,34 @@ namespace GymManagementSystem.Services.Classes
             _mapper = mapper;
             _planRepository = planRepository;
             _memberRepository = memberRepository;
+        }
+
+        public async Task<bool> CreateMembershipAsync(CreateMembershipViewModel model, CancellationToken ct = default)
+        {
+            if(!await _memberRepository.AnyAsync(m => m.Id == model.MemberId, ct))
+                return false;
+
+            var plan = await _planRepository.GetPlanByIdAsync(model.PlanId, ct);
+            if (plan is null || !plan.IsActive)
+                return false;
+
+            if (model.StartDate.Date < DateTime.Today)
+                return false;
+
+            var latestEndDate = await _membershipRepository.GetLatestMembershipEndDateForMemberAsync(model.MemberId, ct);
+            if (latestEndDate.HasValue && model.StartDate < latestEndDate.Value)
+            {
+                model.StartDate = latestEndDate.Value.AddDays(1);
+            }
+
+            var entity = new Membership()
+            {
+                MemberId = model.MemberId,
+                PlanId = model.PlanId,
+                StartDate = model.StartDate,
+                EndDate = model.StartDate.AddDays(plan.DurationDays)
+            };
+            return await _membershipRepository.AddAsync(entity, ct) > 0;
         }
 
         public async Task<IEnumerable<MemberSelectListViewModel>> GetAllMembersForSelectListAsync(CancellationToken ct = default)
